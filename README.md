@@ -1,14 +1,24 @@
-## Page Object Model Pattern with Playwright
+# EPEX SPOT Market Data Scraper (Playwright)
 
-![alt text](./playwright-logo.png)
+## Prerequisites
+- Node.js 18+ and npm.
+- Browsers installed for Playwright (run once): `npx playwright install`
 
-This repository contains simple automation test framework written with TypeScript and Playwright and implements Page Object Model Pattern.
+## Install
+```bash
+npm ci
+```
 
-If you want to run test locally, please follow these steps:
+## Run the suite
+```bash
+npx playwright test tests/epex.spec.ts
+```
+- Add `--headed` to watch the browser, or `--reporter=list` for a lighter log.
 
-1. Clone this repository
-2. Make sure you have `node.js` installed. If you don't, please visit [official website](https://nodejs.org/en/download/) for instructions 
-3. Run `npm install` to install node modules
-4. That's it, now you can run tests with `npm run test` - it will run test in 3 browsers (chromium, firefox, webkit) in parallel.
+## Where results are saved
+- The test writes CSVs to `tests/CSV Scrapped data results/market_results_<YYYY-MM-DD>.csv`.
+- The date is chosen randomly from the last year at runtime.
 
-If you want to run it in headed mode, then change configuration to `headless: true` in `playwright.config.js`
+## View reports
+- After a run: `npx playwright show-report`
+- HTML reports live in `playwright-report/` (automatically overwritten per run).

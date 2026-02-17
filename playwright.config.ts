@@ -1,12 +1,18 @@
-import { PlaywrightTestConfig } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
-const config: PlaywrightTestConfig = {
-  // Timeout
-  timeout: 10000,
+const config = defineConfig({
+  testDir: './tests',
+  // Give each test enough time to navigate past WAF + scrape table
+  timeout: 45000,
+
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],
+  ],
 
   use: {
     // Browser options
-    headless: true,
+    headless: false,
 
     // Context options
     viewport: { width: 1280, height: 720 },
@@ -17,18 +23,18 @@ const config: PlaywrightTestConfig = {
 
   projects: [
     {
-      name: 'Chrome',
+      name: 'chrome',
       use: { browserName: 'chromium' },
     },
     {
-      name: 'Firefox',
+      name: 'firefox',
       use: { browserName: 'firefox' },
     },
     {
-      name: 'WebKit',
+      name: 'webkit',
       use: { browserName: 'webkit' },
     },
   ],
-};
+});
 
 export default config;
